@@ -23,6 +23,36 @@ export type Review = {
 // Aggregate stats we show at the top of the dashboard.
 // We calculate this from the Review[] list rather than storing it separately,
 // so it's always in sync with the actual reviews (see lib/mock-data.ts).
+// The exact shape of a row as it comes back from Supabase (snake_case,
+// matching the SQL column names in supabase/schema.sql). We convert this
+// into our app-friendly `Review` type (camelCase) with `toReview()` below —
+// keeping the two separate means a database column rename only touches one
+// function instead of every component in the app.
+export type DbReview = {
+  id: string;
+  platform: Platform;
+  author_name: string;
+  rating: number;
+  review_text: string;
+  created_at: string;
+  replied: boolean;
+  reply_text: string | null;
+};
+
+// Converts one database row into the `Review` shape the rest of the app uses.
+export function toReview(row: DbReview): Review {
+  return {
+    id: row.id,
+    platform: row.platform,
+    authorName: row.author_name,
+    rating: row.rating,
+    text: row.review_text,
+    createdAt: row.created_at.slice(0, 10), // trim the full timestamp down to just "YYYY-MM-DD" for display
+    replied: row.replied,
+    replyText: row.reply_text,
+  };
+}
+
 export type ReviewStats = {
   averageRating: number; // average across all reviews, rounded to 1 decimal
   totalReviews: number; // count of all reviews

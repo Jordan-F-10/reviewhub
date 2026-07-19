@@ -1,1 +1,15 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment variables (API keys etc. — never commit these)
+.env
+.env.local
+.env*.local
+
+# OS/editor junk
+.DS_Store
+*.log
