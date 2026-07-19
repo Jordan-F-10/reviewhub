@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* ---- Design tokens ---------------------------------------------------- */
+/* Centralizing colors/fonts as CSS variables means every component pulls
+   from the same palette — change a value here and it updates everywhere. */
+:root {
+  --background: #FBF9F4;      /* warm paper white — main page background */
+  --surface: #FFFFFF;         /* card/panel background, sits above the page bg */
+  --ink: #16241F;             /* near-black green-tinted text color, softer than pure black */
+  --ink-muted: #5C6A64;       /* secondary text — timestamps, labels */
+  --forest: #1F3A34;          /* primary brand color — header, buttons, links */
+  --forest-light: #2E5049;    /* hover state for forest-colored elements */
+  --amber: #C88A2C;           /* star ratings + highlights */
+  --amber-soft: #F4E3C4;      /* light amber background, e.g. badges */
+  --rose: #B8544A;            /* "needs attention" / negative-review accent */
+  --rose-soft: #F5E1DE;       /* light rose background for alert badges */
+  --border: #E7E2D6;          /* hairline borders, warm gray instead of pure gray */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-forest: var(--forest);
+  --color-forest-light: var(--forest-light);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-border: var(--border);
+  /* Display font: a serif stack for headlines — gives ReviewHub some
+     warmth/character without needing an external font file. */
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  /* Body font: a clean system sans-serif — renders instantly, no network fetch. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
